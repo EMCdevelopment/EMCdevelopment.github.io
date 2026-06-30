@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  emcdevelopment.github.io — custom 404 for the developer's GitHub Pages root.
+
+  GitHub Pages serves this file for any unmatched path on the root domain (e.g. a
+  mistyped or trimmed URL), instead of GitHub's generic 404. Links are root-relative
+  so they resolve no matter what path the 404 was served at. Self-contained: no
+  external fonts/scripts/trackers. Source of truth: site-root/404.html in the game repo.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page not found — Bumblewick</title>
+    <style>
+      :root {
+        --gold: #e9c46a;
+        --gold-soft: #f2d98d;
+        --gold-deep: #c8932f;
+        --parch: #f8eed2;
+        --parch-soft: #d8cba6;
+        --ink-card: rgba(20, 14, 33, 0.62);
+        --frame: rgba(233, 196, 106, 0.55);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 18px;
+        color: var(--parch);
+        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+        background-color: #0e0a1c;
+        background-image:
+          radial-gradient(1100px 620px at 50% -8%, rgba(233, 196, 106, 0.18), transparent 60%),
+          radial-gradient(900px 700px at 50% 120%, rgba(60, 42, 110, 0.55), transparent 65%),
+          radial-gradient(1.6px 1.6px at 12% 22%, rgba(255, 250, 235, 0.9), transparent),
+          radial-gradient(1.4px 1.4px at 78% 16%, rgba(255, 250, 235, 0.8), transparent),
+          radial-gradient(1.2px 1.2px at 33% 70%, rgba(255, 250, 235, 0.7), transparent),
+          radial-gradient(1.5px 1.5px at 88% 62%, rgba(255, 250, 235, 0.85), transparent),
+          radial-gradient(1.2px 1.2px at 58% 38%, rgba(255, 250, 235, 0.65), transparent),
+          radial-gradient(1.3px 1.3px at 22% 52%, rgba(255, 250, 235, 0.7), transparent),
+          linear-gradient(180deg, #241a3d 0%, #1b1430 48%, #0e0a1c 100%);
+        background-repeat: no-repeat;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 540px;
+        text-align: center;
+        background: var(--ink-card);
+        border: 1.5px solid var(--frame);
+        border-radius: 20px;
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        padding: 40px clamp(22px, 6vw, 48px) 32px;
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+      }
+      .badge {
+        font-size: 46px;
+        line-height: 1;
+        margin-bottom: 6px;
+        filter: drop-shadow(0 3px 10px rgba(233, 196, 106, 0.4));
+      }
+      .code {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: clamp(52px, 16vw, 86px);
+        line-height: 1;
+        margin: 0;
+        color: var(--gold-soft);
+        text-shadow: 0 2px 20px rgba(233, 196, 106, 0.35);
+      }
+      h1 {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: clamp(22px, 5.5vw, 28px);
+        color: var(--parch);
+        margin: 10px 0 0;
+      }
+      p.lead { color: var(--parch-soft); font-size: 16px; margin: 12px 0 0; }
+      .cta {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 28px auto 8px;
+        max-width: 340px;
+      }
+      .btn {
+        display: block;
+        padding: 13px 18px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 17px;
+        font-family: "Iowan Old Style", Georgia, serif;
+        border: 1.5px solid var(--frame);
+        color: var(--gold-soft);
+        background: rgba(233, 196, 106, 0.07);
+        transition: background 0.15s ease, transform 0.05s ease, border-color 0.15s ease;
+      }
+      .btn:hover { background: rgba(233, 196, 106, 0.16); border-color: var(--gold); }
+      .btn:active { transform: translateY(1px); }
+      .btn.primary {
+        color: #2a1d05;
+        font-weight: 700;
+        border-color: transparent;
+        background: linear-gradient(180deg, var(--gold-soft) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+        box-shadow: 0 6px 18px rgba(233, 196, 106, 0.28);
+      }
+      .btn.primary:hover { filter: brightness(1.05); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="badge" aria-hidden="true">&#10024;</div>
+      <p class="code">404</p>
+      <h1>That spell fizzled</h1>
+      <p class="lead">
+        Bumblewick fumbled this one &mdash; the page you&rsquo;re after isn&rsquo;t here.
+        Let&rsquo;s get you back to the show.
+      </p>
+
+      <nav class="cta">
+        <a class="btn primary" href="/">Back to the start</a>
+        <a class="btn" href="https://apps.apple.com/us/app/bumblewick/id6783455561" rel="noopener">
+          Bumblewick on the App Store
+        </a>
+        <a class="btn" href="/Bumblewick-Privacy/">Privacy Policy</a>
+      </nav>
+    </main>
+  </body>
+</html>
