@@ -2,34 +2,35 @@
 <!--
   emcdevelopment.github.io — landing page for the developer's GitHub Pages root.
 
-  Why this exists: the root domain also hosts app-ads.txt (for AdMob). Without an
-  index, the bare domain (e.g. the privacy URL with the project slug trimmed off)
-  returned GitHub's generic 404. This is a small, self-contained home page that
-  points visitors at the App Store, the privacy policy, and support.
+  Why this exists: the root domain also hosts app-ads.txt (for AdMob), and it's the
+  marketing URL on the App Store listings. A small, self-contained portfolio page
+  points visitors at each game's App Store page, privacy policy, and support.
 
-  Self-contained: no external fonts, scripts, or trackers. Source of truth lives at
-  site-root/index.html in the game repo; publish by copying into the
-  EMCdevelopment.github.io publish clone and pushing (Pages redeploys on push).
+  Multi-app: one card per shipped game (Bumblewick, I am an Apple Man). Each card
+  carries its own accent colour on the shared night-sky backdrop. To add a game,
+  copy a card and swap the badge, name, blurb, and the three links.
+
+  Self-contained: no external fonts, scripts, or trackers. Source of truth is
+  mirrored at site-root/index.html in the Bumblewick game repo (MobileGame); keep
+  the two copies in sync when editing, then push this repo (Pages redeploys on push).
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
-    <title>Bumblewick — by Abby Grimm</title>
+    <title>Abby Grimm — cozy little games</title>
     <meta
       name="description"
-      content="Bumblewick — the Bumbling Apprentice. A cozy, one-handed tap-to-juggle arcade game by Abby Grimm."
+      content="Cozy little games by Abby Grimm — Bumblewick, the Bumbling Apprentice, and I am an Apple Man, a serene orchard to unwind in."
     />
     <style>
       :root {
-        --gold: #e9c46a;
-        --gold-soft: #f2d98d;
-        --gold-deep: #c8932f;
         --parch: #f8eed2;
         --parch-soft: #d8cba6;
         --ink-card: rgba(20, 14, 33, 0.62);
-        --frame: rgba(233, 196, 106, 0.55);
+        --gold: #e9c46a;
+        --gold-soft: #f2d98d;
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
@@ -39,94 +40,118 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 32px 18px;
+        padding: 40px 18px;
         color: var(--parch);
         font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
         background-color: #0e0a1c;
         background-image:
-          radial-gradient(1100px 620px at 50% -8%, rgba(233, 196, 106, 0.18), transparent 60%),
+          radial-gradient(1100px 620px at 50% -8%, rgba(233, 196, 106, 0.16), transparent 60%),
           radial-gradient(900px 700px at 50% 120%, rgba(60, 42, 110, 0.55), transparent 65%),
           /* a quiet sprinkle of stars */
           radial-gradient(1.6px 1.6px at 12% 22%, rgba(255, 250, 235, 0.9), transparent),
           radial-gradient(1.4px 1.4px at 78% 16%, rgba(255, 250, 235, 0.8), transparent),
           radial-gradient(1.2px 1.2px at 33% 70%, rgba(255, 250, 235, 0.7), transparent),
           radial-gradient(1.5px 1.5px at 88% 62%, rgba(255, 250, 235, 0.85), transparent),
-          radial-gradient(1.2px 1.2px at 58% 38%, rgba(255, 250, 235, 0.65), transparent),
+          radial-gradient(1.2px 1.2px at 58% 30%, rgba(255, 250, 235, 0.65), transparent),
           radial-gradient(1.3px 1.3px at 22% 52%, rgba(255, 250, 235, 0.7), transparent),
           linear-gradient(180deg, #241a3d 0%, #1b1430 48%, #0e0a1c 100%);
         background-repeat: no-repeat;
       }
-      .wrap {
-        width: 100%;
-        max-width: 560px;
+      .page { width: 100%; max-width: 500px; }
+      .hero { text-align: center; margin-bottom: 26px; }
+      .hero h1 {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: clamp(30px, 8vw, 42px);
+        margin: 0;
+        letter-spacing: 0.5px;
+        color: var(--gold-soft);
+        text-shadow: 0 2px 18px rgba(233, 196, 106, 0.3);
+      }
+      .hero .tagline {
+        font-style: italic;
+        color: var(--parch-soft);
+        margin: 8px 0 0;
+        font-size: clamp(15px, 4vw, 18px);
+      }
+      .cards { display: flex; flex-direction: column; gap: 18px; }
+      .card {
+        --accent: #e9c46a;
+        --accent-soft: #f2d98d;
+        --accent-deep: #c8932f;
+        --accent-frame: rgba(233, 196, 106, 0.45);
+        --accent-glow: rgba(233, 196, 106, 0.28);
         text-align: center;
         background: var(--ink-card);
-        border: 1.5px solid var(--frame);
-        border-radius: 20px;
-        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        padding: 40px clamp(22px, 6vw, 48px) 32px;
+        border: 1.5px solid var(--accent-frame);
+        border-radius: 18px;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        padding: 26px clamp(20px, 5vw, 34px) 24px;
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
       }
+      /* Apple Man keeps its orchard-green identity on the shared night backdrop. */
+      .card.appleman {
+        --accent: #7bb85e;
+        --accent-soft: #a9db8b;
+        --accent-deep: #4f8b3c;
+        --accent-frame: rgba(140, 205, 110, 0.42);
+        --accent-glow: rgba(123, 184, 94, 0.28);
+      }
       .badge {
-        font-size: 46px;
+        font-size: 40px;
         line-height: 1;
-        margin-bottom: 10px;
-        filter: drop-shadow(0 3px 10px rgba(233, 196, 106, 0.4));
+        margin-bottom: 6px;
+        filter: drop-shadow(0 3px 10px var(--accent-glow));
       }
-      h1 {
+      .card h2 {
         font-family: "Iowan Old Style", Georgia, serif;
-        font-size: clamp(40px, 11vw, 60px);
-        letter-spacing: 0.5px;
+        font-size: clamp(26px, 6.5vw, 34px);
         margin: 0;
-        color: var(--gold-soft);
-        text-shadow: 0 2px 18px rgba(233, 196, 106, 0.35);
+        color: var(--accent-soft);
+        text-shadow: 0 2px 14px var(--accent-glow);
       }
-      .sub {
+      .card .sub {
         font-style: italic;
-        font-size: clamp(17px, 4.5vw, 21px);
+        font-size: clamp(15px, 4vw, 18px);
+        margin: 4px 0 0;
         color: var(--parch);
-        margin: 6px 0 0;
       }
-      .by {
+      .card .blurb {
         font-size: 15px;
         color: var(--parch-soft);
-        margin: 18px 0 4px;
+        margin: 12px 0 0;
+        line-height: 1.55;
       }
-      .by strong { color: var(--gold); font-weight: 600; }
-      .cta {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin: 28px auto 8px;
-        max-width: 340px;
-      }
+      .cta { display: flex; flex-direction: column; gap: 10px; margin: 20px auto 2px; max-width: 320px; }
       .btn {
         display: block;
-        padding: 13px 18px;
-        border-radius: 12px;
+        padding: 12px 16px;
+        border-radius: 11px;
         text-decoration: none;
-        font-size: 17px;
+        font-size: 16px;
         font-family: "Iowan Old Style", Georgia, serif;
-        border: 1.5px solid var(--frame);
-        color: var(--gold-soft);
-        background: rgba(233, 196, 106, 0.07);
-        transition: background 0.15s ease, transform 0.05s ease, border-color 0.15s ease;
+        border: 1.5px solid var(--accent-frame);
+        color: var(--accent-soft);
+        background: rgba(255, 255, 255, 0.04);
+        transition: background 0.15s ease, transform 0.05s ease, border-color 0.15s ease, filter 0.15s ease;
       }
-      .btn:hover { background: rgba(233, 196, 106, 0.16); border-color: var(--gold); }
+      .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--accent); }
       .btn:active { transform: translateY(1px); }
       .btn.primary {
-        color: #2a1d05;
+        color: #1e1606;
         font-weight: 700;
         border-color: transparent;
-        background: linear-gradient(180deg, var(--gold-soft) 0%, var(--gold) 55%, var(--gold-deep) 100%);
-        box-shadow: 0 6px 18px rgba(233, 196, 106, 0.28);
+        background: linear-gradient(180deg, var(--accent-soft) 0%, var(--accent) 55%, var(--accent-deep) 100%);
+        box-shadow: 0 6px 16px var(--accent-glow);
       }
       .btn.primary:hover { filter: brightness(1.05); }
+      .links { display: flex; gap: 10px; }
+      .links .btn { flex: 1; padding: 9px 12px; font-size: 14.5px; }
       footer {
         margin-top: 26px;
         padding-top: 16px;
-        border-top: 1px solid rgba(233, 196, 106, 0.22);
+        text-align: center;
+        border-top: 1px solid rgba(233, 196, 106, 0.2);
         font-size: 13.5px;
         color: var(--parch-soft);
       }
@@ -135,19 +160,47 @@
     </style>
   </head>
   <body>
-    <main class="wrap">
-      <div class="badge" aria-hidden="true">&#129668;</div>
-      <h1>Bumblewick</h1>
-      <p class="sub">the Bumbling Apprentice</p>
-      <p class="by">a cozy, one-handed tap-to-juggle arcade game by <strong>Abby Grimm</strong></p>
+    <main class="page">
+      <header class="hero">
+        <h1>Abby Grimm</h1>
+        <p class="tagline">Cozy little games to unwind with.</p>
+      </header>
 
-      <nav class="cta">
-        <a class="btn primary" href="https://apps.apple.com/us/app/bumblewick/id6783455561" rel="noopener">
-          Get it on the App Store
-        </a>
-        <a class="btn" href="/Bumblewick-Privacy/">Privacy Policy</a>
-        <a class="btn" href="/Bumblewick-Privacy/#support">Support &amp; Contact</a>
-      </nav>
+      <section class="cards">
+        <!-- Bumblewick -->
+        <article class="card bumblewick">
+          <div class="badge" aria-hidden="true">&#129668;</div>
+          <h2>Bumblewick</h2>
+          <p class="sub">the Bumbling Apprentice</p>
+          <p class="blurb">A cozy, one-handed tap-to-juggle arcade game.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://apps.apple.com/us/app/bumblewick/id6783455561" rel="noopener">
+              Get it on the App Store
+            </a>
+            <div class="links">
+              <a class="btn" href="/Bumblewick-Privacy/">Privacy</a>
+              <a class="btn" href="/Bumblewick-Privacy/#support">Support</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- I am an Apple Man -->
+        <article class="card appleman">
+          <div class="badge" aria-hidden="true">&#127822;</div>
+          <h2>I am an Apple Man</h2>
+          <p class="sub">a quiet little orchard</p>
+          <p class="blurb">A serene orchard you tap to unwind — soft haptics, real nature sounds, and no pressure at all.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://apps.apple.com/us/app/i-am-an-apple-man/id6783961445" rel="noopener">
+              Get it on the App Store
+            </a>
+            <div class="links">
+              <a class="btn" href="/AppleMan-Privacy/">Privacy</a>
+              <a class="btn" href="/AppleMan-Privacy/#support">Support</a>
+            </div>
+          </div>
+        </article>
+      </section>
 
       <footer>
         &copy; 2026 Abby Grimm &middot;
