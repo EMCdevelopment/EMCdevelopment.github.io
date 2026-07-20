@@ -1,0 +1,342 @@
+<!doctype html>
+<!--
+  emcdevelopment.github.io/rpg-inventory-kit — docs + support page for the
+  RPG Inventory Kit plugin on Fab.
+
+  Why this exists: the plugin's .uplugin needs a SupportURL and a DocsURL, and Fab
+  buyers need somewhere to read the docs BEFORE they pay. The README ships inside
+  the zip, which nobody can see pre-purchase — so this page doubles as the sales
+  argument and the support contact.
+
+  Source of truth is Plugins/RPGInventoryKit/README.md in the DarkMagik project.
+  When the plugin changes, update the README first, then mirror the relevant
+  sections here. The footgun list especially: it's the part buyers quote back.
+
+  Self-contained: no external fonts, scripts, or trackers — same rule as the root
+  page. Palette follows the root page (night sky + parchment + gold) but leans
+  more technical: monospace for code, tables for reference material.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RPG Inventory Kit — documentation &amp; support</title>
+    <meta
+      name="description"
+      content="Classic MMO-style inventory and equipment for Unreal Engine 5: nested bags with weight reduction, encumbrance, a 17-slot paper-doll, and a drag-and-drop UI built entirely in code. No GAS required."
+    />
+    <style>
+      :root {
+        --parch: #f4ecd8;
+        --parch-soft: #cfc4a8;
+        --muted: #9d947f;
+        --gold: #e9c46a;
+        --gold-soft: #f2d98d;
+        --ink: #0e0a1c;
+        --card: rgba(22, 16, 36, 0.72);
+        --rule: rgba(233, 196, 106, 0.22);
+        --code-bg: rgba(8, 6, 16, 0.66);
+        --warn: #f0a868;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        padding: 0 18px 72px;
+        color: var(--parch);
+        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+        line-height: 1.65;
+        background-color: var(--ink);
+        background-image:
+          radial-gradient(1100px 620px at 50% -10%, rgba(233, 196, 106, 0.13), transparent 60%),
+          radial-gradient(900px 700px at 50% 115%, rgba(60, 42, 110, 0.5), transparent 65%);
+        background-attachment: fixed;
+      }
+      .wrap { max-width: 820px; margin: 0 auto; }
+
+      header { padding: 56px 0 28px; border-bottom: 1px solid var(--rule); }
+      h1 {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: clamp(2rem, 6vw, 2.9rem);
+        line-height: 1.15;
+        margin: 0 0 .3rem;
+        color: var(--gold-soft);
+      }
+      .tagline { color: var(--parch-soft); font-size: 1.1rem; margin: 0 0 1.1rem; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+      .badge {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: .78rem;
+        letter-spacing: .02em;
+        padding: 4px 10px;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        color: var(--gold);
+        background: var(--card);
+      }
+
+      h2 {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: 1.6rem;
+        color: var(--gold-soft);
+        margin: 2.6rem 0 .6rem;
+        padding-top: 1.4rem;
+        border-top: 1px solid var(--rule);
+      }
+      h3 { font-size: 1.12rem; color: var(--parch); margin: 1.6rem 0 .4rem; }
+      p { margin: .7rem 0; }
+      a { color: var(--gold); text-underline-offset: 3px; }
+      a:hover { color: var(--gold-soft); }
+      ul, ol { padding-left: 1.25rem; }
+      li { margin: .4rem 0; }
+      strong { color: var(--parch); }
+
+      code, pre, .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: .88em;
+      }
+      code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; color: var(--gold-soft); }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        line-height: 1.5;
+      }
+      pre code { background: none; padding: 0; color: var(--parch); }
+
+      .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1rem 0; }
+      table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: .93rem; }
+      th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+      th { color: var(--gold-soft); font-weight: normal; white-space: nowrap; }
+      td:first-child { white-space: nowrap; }
+
+      .note {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-left: 3px solid var(--warn);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 1.1rem 0;
+      }
+      .note strong { color: var(--warn); }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 1.2rem 0;
+      }
+
+      footer {
+        margin-top: 3.4rem;
+        padding-top: 1.4rem;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-size: .9rem;
+      }
+      footer a { color: var(--parch-soft); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>RPG Inventory Kit</h1>
+        <p class="tagline">
+          Classic MMO-style inventory and equipment for Unreal&nbsp;Engine&nbsp;5 —
+          nested bags with weight reduction, encumbrance that slows you down, and a
+          drag-and-drop UI built entirely in code.
+        </p>
+        <div class="badges">
+          <span class="badge">UE 5.8</span>
+          <span class="badge">No GAS</span>
+          <span class="badge">Blueprint-exposed</span>
+          <span class="badge">No content to migrate</span>
+          <span class="badge">Single-player</span>
+        </div>
+      </header>
+
+      <h2>What it is</h2>
+      <p>
+        This is the inventory system out of a working tab-target RPG, pulled out and
+        generalised. Every behaviour in it exists because a game needed it — not
+        because a feature list did.
+      </p>
+      <ul>
+        <li>
+          <strong>Nested bags, done properly.</strong> Container items open their own
+          sub-grid, and each bag can discount the weight of everything inside it. Drag
+          between the main grid, any open bag, and your equipment. Bags never nest
+          inside bags — the guard is in the system, not in your UI code.
+        </li>
+        <li>
+          <strong>Encumbrance that matters.</strong> Carried weight counts bag contents
+          (after reduction), worn gear, and the physical weight of your coin purse.
+          Movement speed falls off past your carry cap.
+        </li>
+        <li>
+          <strong>17 equipment slot types</strong> with automatic pair expansion —
+          declare <code>Ring</code>, get <code>Ring1</code> and <code>Ring2</code>.
+          Slot types and pairings are data, not hardcoded.
+        </li>
+        <li>
+          <strong>Data-driven items.</strong> One DataTable row per item: stack size,
+          weight, value, stat modifiers, weapon damage and delay, container capacity,
+          consumable effects, cooldowns, rarity.
+        </li>
+        <li>
+          <strong>Trade maths that can't cheat you.</strong> Buying is per-unit and
+          deducts only after the item lands, so a batch that half-fits never
+          overcharges.
+        </li>
+        <li>
+          <strong>Corpse runs.</strong> One call strips bags, bag contents, worn gear
+          and coin into a list you pour into a corpse actor.
+        </li>
+      </ul>
+
+      <h2>Quickstart</h2>
+      <p>Under five minutes from install to a working inventory.</p>
+      <ol>
+        <li>
+          Create a <strong>Data Table</strong> with row struct
+          <code>RIKItemRow</code>. Each row's <strong>Row Name is the item id</strong>.
+        </li>
+        <li>Add a few rows — a usable item needs only <code>MaxStack</code>, <code>Weight</code> and <code>Value</code>.</li>
+        <li>Add the <strong>RPG Inventory</strong> component to your character.</li>
+        <li>Set its <strong>Item Table</strong> to the asset from step 1.</li>
+        <li>Add a <strong>RIK Inventory Panel Widget</strong> to the viewport. It finds the inventory on its own.</li>
+      </ol>
+      <pre><code>Inventory-&gt;AddItem(FName("potion"), 5);
+Inventory-&gt;EquipFromSlot(0);
+const float Slowdown = Inventory-&gt;SpeedFactor();   // 1.0 unencumbered</code></pre>
+      <p>
+        Or skip all of it: set the GameMode override to <code>RIKDemoGameMode</code> and
+        press Play. The included demo hands you a stocked inventory, gear on the
+        paper-doll, and an open bag.
+      </p>
+
+      <h2>The UI</h2>
+      <p>
+        Every widget builds its own UMG tree, so there are no <code>.uasset</code> files
+        to migrate, no redirectors, and nothing to re-hook after an engine upgrade.
+        Restyle by subclassing the slot widget in Blueprint — no C++ needed.
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>from ↓ / to →</th><th>Main grid</th><th>Bag sub-slot</th><th>Equipment</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Main grid</th><td>move / merge / shift-split</td><td>stash</td><td>equip</td></tr>
+            <tr><th>Bag sub-slot</th><td>retrieve</td><td>move between bags</td><td>equip from bag</td></tr>
+            <tr><th>Equipment</th><td>unequip to that slot</td><td>unequip into bag</td><td>swap</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Drops land exactly where you aim them.</strong> Nothing falls back to
+        "first free slot" — if a drop can't be honoured where it landed it is refused
+        and nothing moves, because silently relocating an item to the far end of the
+        grid reads as a bug. Swaps stay local too: the displaced piece goes back to the
+        slot the incoming one came from.
+      </p>
+      <p>
+        Cells are icon-first, with the full description on hover — name, rarity, what
+        the item does, weight and value. Rarity also tints the cell, so it reads at a
+        glance in the grid.
+      </p>
+
+      <h2>Configuration</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Property</th><th>Default</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><code>Item Table</code></td><td>—</td><td><strong>Required.</strong></td></tr>
+            <tr><td><code>Num Slots</code></td><td>12</td><td>Main grid size; changeable at runtime.</td></tr>
+            <tr><td><code>Carry Cap</code></td><td>50</td><td>Weight before encumbrance starts.</td></tr>
+            <tr><td><code>Currency</code></td><td>copper / silver / gold / platinum, base 10</td><td>Replace the ladder entirely — gold-only, credits, one flat currency.</td></tr>
+            <tr><td><code>Sell Fraction</code></td><td>0.25</td><td>Vendor margin.</td></tr>
+            <tr><td><code>Equip Slot Types</code></td><td>17 classic slots</td><td>Anything unlisted is a plain carried item.</td></tr>
+            <tr><td><code>Paired Slot Counts</code></td><td>Ring / Ear / Wrist → 2</td><td><code>Ring</code> becomes <code>Ring1</code>, <code>Ring2</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        All state is <code>SaveGame</code>-flagged, so slots, bags, coin and equipment
+        ride a <code>SaveGameToSlot</code> blob with no extra plumbing.
+      </p>
+
+      <h2>Footguns</h2>
+      <p>The things that cost real time. Read these before filing a bug.</p>
+      <ol>
+        <li>
+          <strong>Item Table must be set</strong> or nothing can be added. Deliberate —
+          silently accepting items with no backing row creates phantom items with no
+          name, no weight and no icon.
+        </li>
+        <li>
+          <strong>Every id must have a row.</strong> <code>AddItem</code> refuses unknown
+          ids and logs which one, under <code>LogRPGInventory</code>. Check the log
+          before assuming an item "disappeared".
+        </li>
+        <li>
+          <strong>All currency is one integer in base units.</strong> <code>Coin</code>
+          is total copper, not gold. Authoring a reward as "2 gold"? Multiply by
+          <code>UnitsPer</code> on the way in, or you'll pay out a hundredth of it.
+        </li>
+        <li><strong>Bags never nest.</strong> A container can only occupy a main slot. A refused drag is the guard working.</li>
+        <li><strong>You can't sell or remove a bag with contents.</strong> Empty it first.</li>
+        <li><strong><code>SellSlot</code> takes a slot index, not an item id</strong> — selling by id would sell the wrong stack when you hold two of the same thing.</li>
+        <li><strong>Buying deducts only after the item lands.</strong> Don't "optimise" it into one upfront charge; the order is load-bearing.</li>
+        <li><strong>A refused drop is not a failed drop.</strong> The targeted equip/unequip calls return <code>false</code> and change nothing when the target can't honour the drop.</li>
+        <li><strong>Slot widgets must be <code>Visible</code></strong>, not <code>HitTestInvisible</code>, or they never receive drag events — and the grid looks perfect while doing nothing.</li>
+        <li><strong>If you extend the UI, don't rebuild slot cells on a content change.</strong> Destroying the cell you're dragging <em>onto</em> means the drop never lands. The built-in panels rebuild only when the shape changes.</li>
+      </ol>
+
+      <h2>Known limitations</h2>
+      <div class="note">
+        <p><strong>Single-player.</strong> The component is authoritative-local and is not replicated. If you need networked inventory, this is not the kit.</p>
+      </div>
+      <ul>
+        <li>
+          <strong>v1.0 is inventory and equipment.</strong> Buy/sell <em>pricing</em> is
+          in the runtime today; loot, bank, vendor and crafting <em>windows</em> are
+          planned for 1.1.
+        </li>
+        <li>
+          <strong>Demo icons are placeholders</strong> (AI-generated, pixel art) and live
+          only in <code>Content/Demo</code>. This is a systems plugin — bring your own
+          art. Items with no icon fall back to their name, so deleting them is a content
+          deletion, not a code change.
+        </li>
+      </ul>
+
+      <h2 id="support">Support</h2>
+      <div class="card">
+        <p style="margin-top:0">
+          Questions, bugs, or a feature you need? Email
+          <a href="mailto:grimmshollowforge@gmail.com">grimmshollowforge@gmail.com</a>.
+        </p>
+        <p style="margin-bottom:0">
+          It helps enormously if you include your <strong>engine version</strong>, what
+          you expected, what happened, and any lines from
+          <strong><code>LogRPGInventory</code></strong> in the Output Log — that
+          category exists specifically so problems are diagnosable without a repro
+          project.
+        </p>
+      </div>
+
+      <footer>
+        <p>
+          RPG Inventory Kit v1.0 · by
+          <a href="https://emcdevelopment.github.io/">GAMEABBY</a> ·
+          <a href="https://emcdevelopment.github.io/">more projects</a>
+        </p>
+        <p>No trackers, no analytics, no cookies on this page.</p>
+      </footer>
+    </div>
+  </body>
+</html>
