@@ -22,7 +22,7 @@
     <title>Abby Grimm — cozy little games</title>
     <meta
       name="description"
-      content="Cozy little games by Abby Grimm — Bumblewick, the Bumbling Apprentice, and I am an Apple Man, a serene orchard to unwind in."
+      content="Little games by Abby Grimm — Bumblewick the Bumbling Apprentice, I am an Apple Man, and Heisenburger, a darkly funny crime-kitchen tycoon."
     />
     <style>
       :root {
@@ -96,6 +96,15 @@
         --accent-deep: #4f8b3c;
         --accent-frame: rgba(140, 205, 110, 0.42);
         --accent-glow: rgba(123, 184, 94, 0.28);
+      }
+      /* Heisenburger wears the lab's toxic acid-green glow — a colder, brighter green than
+         Apple Man's soft orchard, so the two read as distinct at a glance. */
+      .card.heisenburger {
+        --accent: #86d926;
+        --accent-soft: #c2f56a;
+        --accent-deep: #5a911d;
+        --accent-frame: rgba(150, 225, 70, 0.42);
+        --accent-glow: rgba(134, 217, 38, 0.3);
       }
       .badge {
         font-size: 40px;
@@ -197,6 +206,24 @@
             <div class="links">
               <a class="btn" href="/AppleMan-Privacy/">Privacy</a>
               <a class="btn" href="/AppleMan-Privacy/#support">Support</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Heisenburger -->
+        <article class="card heisenburger">
+          <div class="badge" aria-hidden="true">&#127828;</div>
+          <h2>Heisenburger</h2>
+          <p class="sub">a crime-kitchen tycoon</p>
+          <p class="blurb">A darkly funny management tycoon — cook the &ldquo;product&rdquo; in the lab out back, wash the cash through the burger joint out front, and don&rsquo;t get caught.</p>
+          <div class="cta">
+            <!-- Swap this to the live App Store link + "Get it on the App Store" once approved. -->
+            <a class="btn primary" href="https://apps.apple.com/us/app/heisenburger-tycoon/id6790100121" rel="noopener">
+              Coming soon &middot; App Store
+            </a>
+            <div class="links">
+              <a class="btn" href="/Heisenburger-Privacy/">Privacy</a>
+              <a class="btn" href="/Heisenburger-Privacy/#support">Support</a>
             </div>
           </div>
         </article>
