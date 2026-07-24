@@ -1,4 +1,5 @@
-# app-ads.txt for Bumblewick (com.abbygrimm.bumblewick)
-# Authorizes Google AdMob (publisher 1994113496466132) to sell this app's ad inventory.
+# app-ads.txt for Abby Grimm's apps (AdMob publisher 1994113496466132).
+# One record authorizes Google to sell ad inventory for every app that lists this
+# domain as its developer/marketing URL — Bumblewick, I am an Apple Man, Heisenburger.
 # Must be served from the developer-domain ROOT: https://emcdevelopment.github.io/app-ads.txt
 google.com, pub-1994113496466132, DIRECT, f08c47fec0942fa0
