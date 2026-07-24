@@ -74,6 +74,23 @@
         color: var(--gold);
         background: var(--card);
       }
+      .cta { margin: 1.5rem 0 .2rem; }
+      .buy {
+        display: inline-block;
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        padding: 12px 26px;
+        border-radius: 10px;
+        background: var(--gold);
+        color: #1a1206;
+        text-decoration: none;
+        border: 1px solid var(--gold-soft);
+        transition: background .15s, transform .05s;
+      }
+      .buy:hover { background: var(--gold-soft); color: #1a1206; }
+      .buy:active { transform: translateY(1px); }
+      .cta .price { margin-left: 12px; color: var(--parch-soft); font-size: .95rem; }
 
       h2 {
         font-family: "Iowan Old Style", Georgia, serif;
@@ -155,6 +172,10 @@
           <span class="badge">Blueprint-exposed</span>
           <span class="badge">No content to migrate</span>
           <span class="badge">Single-player</span>
+        </div>
+        <div class="cta">
+          <a class="buy" href="https://www.fab.com/listings/e81d749e-9fc1-413b-9703-a0cab43c5f8c">Buy on Fab</a>
+          <span class="price">$39.99 · Unreal Engine 5.8</span>
         </div>
       </header>
 
@@ -246,7 +267,15 @@ const float Slowdown = Inventory-&gt;SpeedFactor();   // 1.0 unencumbered</code>
       <p>
         Cells are icon-first, with the full description on hover — name, rarity, what
         the item does, weight and value. Rarity also tints the cell, so it reads at a
-        glance in the grid.
+        glance in the grid. Dragging carries the item's icon, not its name.
+      </p>
+      <p>
+        An item with a cooldown gets a <strong>radial sweep</strong> — a dark wedge over
+        the cell that unwinds clockwise from twelve o'clock as the timer runs down.
+        Cooldowns are keyed by item id, so every copy of a potion shares one timer and
+        they all sweep together. It's drawn directly in Slate, so it needs no material
+        and no asset, and it reads the remaining time during paint rather than ticking:
+        a cell with nothing cooling does no extra work at all.
       </p>
 
       <h2>Configuration</h2>
@@ -329,10 +358,16 @@ const float Slowdown = Inventory-&gt;SpeedFactor();   // 1.0 unencumbered</code>
         </p>
       </div>
 
+      <div class="cta" style="margin-top:2.6rem">
+        <a class="buy" href="https://www.fab.com/listings/e81d749e-9fc1-413b-9703-a0cab43c5f8c">Get RPG Inventory Kit on Fab</a>
+        <span class="price">$39.99 · Unreal Engine 5.8</span>
+      </div>
+
       <footer>
         <p>
           RPG Inventory Kit v1.0 · by
           <a href="https://emcdevelopment.github.io/">GAMEABBY</a> ·
+          <a href="https://www.fab.com/listings/e81d749e-9fc1-413b-9703-a0cab43c5f8c">Fab listing</a> ·
           <a href="https://emcdevelopment.github.io/">more projects</a>
         </p>
         <p>No trackers, no analytics, no cookies on this page.</p>
